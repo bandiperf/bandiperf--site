@@ -2,4 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bandiperf.fr/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://bandiperf.fr/mentions-legales.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
+  <url><loc>https://bandiperf.fr/reprogrammation-stage-1.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bandiperf.fr/reprogrammation-ethanol-e85.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bandiperf.fr/reprogrammation-boite-de-vitesses.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bandiperf.fr/reprogrammation-edc15-edc16.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://bandiperf.fr/reprogrammation-bretagne.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

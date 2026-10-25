@@ -104,3 +104,17 @@ La FAQ est dans `index.html`, section `id="faq"` : un bloc `<details>` par quest
 - Logo : `logo.svg` (barre du haut et pied de page). Favicons : `favicon.svg`, `favicon-32.png`, `favicon-180.png`.
   Image d'aperçu quand le lien du site est partagé sur les réseaux : `partage.png`.
 - Mentions légales : à compléter dès la création d'une structure (voir le commentaire dans le fichier).
+
+## Pages prestations et secteur
+
+`reprogrammation-stage-1.html`, `reprogrammation-ethanol-e85.html`, `reprogrammation-boite-de-vitesses.html`,
+`reprogrammation-edc15-edc16.html` et `reprogrammation-bretagne.html` servent au référencement Google
+(« reprogrammation + prestation » et « reprogrammation + ville »). Elles sont listées dans `sitemap.xml`.
+`confidentialite.html` détaille l'usage des données du formulaire de devis.
+
+## Polices hébergées sur le site (à faire)
+
+Les polices Saira Condensed et Barlow viennent encore de Google Fonts. Pour ne plus rien envoyer à Google :
+télécharge-les (fichiers .woff2) sur https://gwfh.mranftl.com/fonts, mets-les dans un dossier `fonts`,
+puis remplace la ligne `@import url("https://fonts.googleapis.com/…")` en haut de `style.css` par les
+`@font-face` fournis par ce site, et retire la mention de Google Fonts dans `confidentialite.html`.

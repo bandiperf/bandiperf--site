@@ -362,3 +362,27 @@ section { scroll-margin-top: 80px; }
 .bouton.insta svg { width: 20px; height: 20px; }
 .email-direct { color: var(--ivoire); font-weight: 700; }
 .devis-prix { color: var(--acier); font-size: .95rem; max-width: 26rem; padding-top: 1.2rem; border-top: 1px solid var(--trait); margin: 0; }
+
+/* Pages prestations et secteur */
+.article { padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 7vw, 96px); max-width: 50rem; }
+.article .fil { margin: 0 0 1.2rem; color: var(--acier); font-size: .92rem; }
+.article .fil a { color: var(--acier); }
+.article h1.titre { margin-bottom: 1rem; }
+.chapo-article { font-size: 1.18rem; color: var(--acier); max-width: 40em; margin: 0 0 2rem; }
+.chapo-article strong, .article p strong, .article li strong { color: var(--ivoire); }
+.article h2 { font-family: var(--disp); font-style: italic; font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.05; margin: 2.6rem 0 .7rem; }
+.article p { color: var(--acier); margin: 0 0 .9rem; }
+.article a { color: var(--rouge); }
+.article .points { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .55rem; color: var(--acier); }
+.article .points li::marker { color: var(--rouge); font-weight: 700; }
+.villes { list-style: none; padding: 0; margin: .4rem 0 1rem; display: flex; flex-wrap: wrap; gap: .45rem; }
+.villes li { padding: .38rem .8rem; border: 1px solid var(--trait); border-radius: 999px; font-weight: 600; font-size: .95rem; }
+.appel { margin-top: 3rem; padding: clamp(22px, 4vw, 36px); background: var(--panneau); border: 1px solid var(--trait); border-left: 4px solid var(--rouge); border-radius: 4px; }
+.appel-titre { font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.8rem; color: var(--ivoire) !important; margin: 0 0 .4rem !important; }
+.appel-actions { display: flex; gap: .7rem; flex-wrap: wrap; margin: 1rem 0 0 !important; }
+.appel-actions a { color: inherit; }
+.entete nav a[aria-current="page"] { color: var(--ivoire); }
+.plus { display: inline-block; margin-top: .45rem; color: var(--rouge); font-weight: 600; text-decoration: none; }
+.plus::after { content: " →"; }
+.plus:hover { text-decoration: underline; }
+.accord a { color: var(--rouge); }
