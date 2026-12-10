@@ -363,26 +363,84 @@ section { scroll-margin-top: 80px; }
 .email-direct { color: var(--ivoire); font-weight: 700; }
 .devis-prix { color: var(--acier); font-size: .95rem; max-width: 26rem; padding-top: 1.2rem; border-top: 1px solid var(--trait); margin: 0; }
 
-/* Pages prestations et secteur */
-.article { padding: clamp(40px, 6vw, 80px) 0 clamp(48px, 7vw, 96px); max-width: 50rem; }
-.article .fil { margin: 0 0 1.2rem; color: var(--acier); font-size: .92rem; }
-.article .fil a { color: var(--acier); }
-.article h1.titre { margin-bottom: 1rem; }
-.chapo-article { font-size: 1.18rem; color: var(--acier); max-width: 40em; margin: 0 0 2rem; }
-.chapo-article strong, .article p strong, .article li strong { color: var(--ivoire); }
-.article h2 { font-family: var(--disp); font-style: italic; font-weight: 700; font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.05; margin: 2.6rem 0 .7rem; }
-.article p { color: var(--acier); margin: 0 0 .9rem; }
-.article a { color: var(--rouge); }
-.article .points { margin: 0 0 1rem; padding-left: 1.2rem; display: grid; gap: .55rem; color: var(--acier); }
-.article .points li::marker { color: var(--rouge); font-weight: 700; }
-.villes { list-style: none; padding: 0; margin: .4rem 0 1rem; display: flex; flex-wrap: wrap; gap: .45rem; }
-.villes li { padding: .38rem .8rem; border: 1px solid var(--trait); border-radius: 999px; font-weight: 600; font-size: .95rem; }
-.appel { margin-top: 3rem; padding: clamp(22px, 4vw, 36px); background: var(--panneau); border: 1px solid var(--trait); border-left: 4px solid var(--rouge); border-radius: 4px; }
-.appel-titre { font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.8rem; color: var(--ivoire) !important; margin: 0 0 .4rem !important; }
-.appel-actions { display: flex; gap: .7rem; flex-wrap: wrap; margin: 1rem 0 0 !important; }
-.appel-actions a { color: inherit; }
-.entete nav a[aria-current="page"] { color: var(--ivoire); }
-.plus { display: inline-block; margin-top: .45rem; color: var(--rouge); font-weight: 600; text-decoration: none; }
-.plus::after { content: " →"; }
-.plus:hover { text-decoration: underline; }
-.accord a { color: var(--rouge); }
+/* =========================================================
+   Habillage Noël + promo (saisonnier) — direction « Ligne rouge »
+   Pour tout désactiver : <html class="sans-noel"> (le script le fait
+   automatiquement hors période), ou retirer ce bloc + le HTML associé.
+   ========================================================= */
+.bandeau-noel {
+  position: relative; z-index: 11;
+  background: linear-gradient(180deg, var(--grenat), #7a0f09);
+  border-bottom: 1px solid rgba(255,255,255,.18);
+  color: #fff; font-family: var(--sans);
+}
+.bandeau-noel .wrap { display: flex; align-items: center; justify-content: center; gap: .6rem 1rem;
+  flex-wrap: wrap; min-height: 46px; padding: .4rem 0; text-align: center; }
+.bandeau-noel .deco { font-size: 1.15rem; line-height: 1; }
+.bandeau-noel-txt { margin: 0; font-size: 1rem; letter-spacing: .01em; }
+.bandeau-noel-txt strong { font-family: var(--disp); font-style: italic; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+.bandeau-noel .remise { background: #fff; color: var(--grenat); font-weight: 800; padding: .05em .4em; border-radius: 3px; }
+.bandeau-noel .dates { opacity: .92; white-space: nowrap; }
+.bouton-noel { display: inline-flex; align-items: center; min-height: 34px; padding: 0 .9rem;
+  background: #fff; color: var(--grenat); font-weight: 800; text-decoration: none; border-radius: 3px;
+  border: 1px solid #fff; transition: filter .15s; }
+.bouton-noel:hover { filter: brightness(.94); }
+
+/* Neige discrète (CSS seule, légère) */
+.neige { position: fixed; inset: 0; pointer-events: none; z-index: 9; overflow: hidden; }
+.neige i { position: absolute; top: -10px; width: 7px; height: 7px; border-radius: 50%;
+  background: #fff; opacity: .55; filter: blur(.3px); animation: tombe linear infinite; }
+.neige i:nth-child(1){left:4%;animation-duration:11s;animation-delay:0s;transform:scale(.7)}
+.neige i:nth-child(2){left:11%;animation-duration:14s;animation-delay:2s;transform:scale(1)}
+.neige i:nth-child(3){left:19%;animation-duration:9s;animation-delay:1s;transform:scale(.5)}
+.neige i:nth-child(4){left:27%;animation-duration:13s;animation-delay:4s;transform:scale(.85)}
+.neige i:nth-child(5){left:35%;animation-duration:10s;animation-delay:6s;transform:scale(.6)}
+.neige i:nth-child(6){left:43%;animation-duration:15s;animation-delay:1.5s;transform:scale(1.1)}
+.neige i:nth-child(7){left:51%;animation-duration:12s;animation-delay:3s;transform:scale(.7)}
+.neige i:nth-child(8){left:59%;animation-duration:9.5s;animation-delay:5s;transform:scale(.5)}
+.neige i:nth-child(9){left:67%;animation-duration:13.5s;animation-delay:2.5s;transform:scale(.9)}
+.neige i:nth-child(10){left:74%;animation-duration:11.5s;animation-delay:0.5s;transform:scale(.65)}
+.neige i:nth-child(11){left:82%;animation-duration:14.5s;animation-delay:4.5s;transform:scale(1)}
+.neige i:nth-child(12){left:88%;animation-duration:10.5s;animation-delay:6.5s;transform:scale(.55)}
+.neige i:nth-child(13){left:93%;animation-duration:12.5s;animation-delay:3.5s;transform:scale(.8)}
+.neige i:nth-child(14){left:97%;animation-duration:9s;animation-delay:7s;transform:scale(.6)}
+@keyframes tombe {
+  0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+  10% { opacity: .55; }
+  100% { transform: translateY(102vh) translateX(26px); opacity: .1; }
+}
+
+/* Bloc tarifs de Noël dans les prestations */
+.tarifs-noel { margin-top: clamp(24px, 4vw, 40px); padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--grenat); border-radius: 8px;
+  background:
+    radial-gradient(120% 140% at 85% 0%, rgba(255,59,47,.14), transparent 60%),
+    var(--panneau);
+  text-align: center; }
+.tarifs-noel .etiquette { display: inline-block; font-family: var(--disp); font-style: italic; font-weight: 800;
+  text-transform: uppercase; letter-spacing: .03em; color: #fff;
+  background: linear-gradient(180deg, var(--rouge), var(--grenat)); padding: .25em .8em; border-radius: 999px; font-size: 1rem; }
+.tarifs-ligne { margin: 1rem 0 .3rem; font-size: 1.25rem; }
+.tarifs-ligne b { color: var(--ivoire); }
+.tarifs-promo { margin: .2rem 0 .6rem; display: flex; align-items: baseline; justify-content: center; gap: .7rem; flex-wrap: wrap; }
+.tarifs-promo .barre { color: var(--acier); text-decoration: line-through; font-size: 1.05rem; }
+.tarifs-promo .apres { font-family: var(--disp); font-style: italic; font-weight: 800; font-size: 1.9rem;
+  background: linear-gradient(180deg, var(--rouge), var(--grenat)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tarifs-promo .remise-pct { background: #fff; color: var(--grenat); font-weight: 800; padding: .1em .5em; border-radius: 4px; font-size: 1rem; }
+.tarifs-dates { color: var(--acier); margin: 0 0 1.2rem; font-size: .98rem; }
+
+.promo-inline { color: var(--rouge); font-weight: 800; }
+
+/* Désactivation hors période (ou via <html class="sans-noel">) */
+.sans-noel .bandeau-noel,
+.sans-noel .neige,
+.sans-noel .tarifs-noel { display: none !important; }
+
+/* Respect de « mouvement réduit » */
+@media (prefers-reduced-motion: reduce) { .neige { display: none; } }
+
+/* Petits écrans */
+@media (max-width: 560px) {
+  .bandeau-noel-txt { font-size: .92rem; }
+  .bandeau-noel .dates { white-space: normal; }
+}
