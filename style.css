@@ -444,3 +444,72 @@ section { scroll-margin-top: 80px; }
   .bandeau-noel-txt { font-size: .92rem; }
   .bandeau-noel .dates { white-space: normal; }
 }
+
+/* ===== Noël : renfort neige + bonnet sur le B + dépôts de neige ===== */
+
+/* Le logo doit porter le bonnet */
+.entete .marque { position: relative; overflow: visible; }
+.bonnet { position: absolute; left: -.16em; top: -.52em; width: .98em; height: .98em;
+  transform-origin: 58% 82%; transform: rotate(-16deg);
+  animation: bonnet-balance 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); pointer-events: none; z-index: 2; }
+.bonnet svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bonnet-pompon { transform-origin: 81px 22px; animation: pompon-bouge 3.4s ease-in-out infinite; }
+@keyframes bonnet-balance {
+  0%, 100% { transform: rotate(-16deg); }
+  50% { transform: rotate(-11deg); }
+}
+@keyframes pompon-bouge {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(2px, 2.5px); }
+}
+
+/* Flocons supplémentaires (15 → 24) */
+.neige i:nth-child(15){left:8%;animation-duration:12.5s;animation-delay:1.2s;transform:scale(.75)}
+.neige i:nth-child(16){left:16%;animation-duration:10.2s;animation-delay:3.4s;transform:scale(.55)}
+.neige i:nth-child(17){left:31%;animation-duration:14.2s;animation-delay:.8s;transform:scale(1.05)}
+.neige i:nth-child(18){left:39%;animation-duration:11.1s;animation-delay:5.5s;transform:scale(.6)}
+.neige i:nth-child(19){left:47%;animation-duration:9.8s;animation-delay:2.2s;transform:scale(.8)}
+.neige i:nth-child(20){left:63%;animation-duration:13.2s;animation-delay:4.1s;transform:scale(.5)}
+.neige i:nth-child(21){left:71%;animation-duration:10.8s;animation-delay:6.2s;transform:scale(.9)}
+.neige i:nth-child(22){left:79%;animation-duration:12.1s;animation-delay:1.8s;transform:scale(.65)}
+.neige i:nth-child(23){left:90%;animation-duration:14.8s;animation-delay:3.1s;transform:scale(1)}
+.neige i:nth-child(24){left:95%;animation-duration:9.4s;animation-delay:5.8s;transform:scale(.55)}
+
+/* Dépôts de neige — capuchon blanc bosselé posé sur les bords */
+.depot-cap, .bandeau-noel, .tarifs-noel, .pied, .specialite, .carte-garage {
+  position: relative;
+}
+.bandeau-noel::after,
+.tarifs-noel::before,
+.pied::before,
+.specialite::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 15px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='15' viewBox='0 0 120 15' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L120,0 L120,7 Q112,15 104,8 Q96,2 88,9 Q80,15 72,8 Q64,2 56,9 Q48,15 40,8 Q32,2 24,9 Q16,15 8,8 Q4,5 0,8 Z' fill='white'/%3E%3C/svg%3E");
+  background-size: 60px 15px; background-repeat: repeat-x;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)); pointer-events: none; z-index: 3;
+}
+/* capuchons posés SUR le haut des blocs */
+.tarifs-noel::before, .pied::before, .specialite::before { top: -9px; }
+/* neige qui s'accumule au BAS du bandeau rouge (retombe un peu) */
+.bandeau-noel::after { bottom: -8px; transform: scaleY(-1); }
+
+/* un petit tas de neige dans le coin des cartes */
+.tarifs-noel::after {
+  content: ""; position: absolute; left: -2px; top: -6px; width: 46px; height: 22px;
+  background: radial-gradient(18px 12px at 16px 16px, #fff 60%, transparent 62%),
+              radial-gradient(14px 10px at 34px 18px, #fff 60%, transparent 62%);
+  pointer-events: none; z-index: 4; filter: drop-shadow(0 1px 1px rgba(0,0,0,.15));
+}
+
+/* Désactivation hors période : on masque aussi les nouveaux éléments */
+.sans-noel .bonnet,
+.sans-noel .bandeau-noel::after,
+.sans-noel .tarifs-noel::before,
+.sans-noel .tarifs-noel::after,
+.sans-noel .pied::before,
+.sans-noel .specialite::before { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bonnet { animation: none; }
+}
